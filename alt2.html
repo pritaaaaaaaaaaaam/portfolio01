@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pritam</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  z-index: 10;
+  transition: background 0.4s ease;
+}
+
+header:hover {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ccc;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background: #fff;
+  transition: width 0.35s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  height: 100vh;
+  background-image: url('fbg.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+section {
+  padding: 80px 40px;
+}
+
+#about {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.aboutContent {
+  max-width: 800px;
+}
+
+.aboutLabel {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #bbbbbb;
+}
+
+.aboutText {
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* ── PROJECTS ── */
+#projectsTitle {
+  font-size: 18px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  color: #bbbbbb;
+  display: inline-block;
+  transition: all 0.4s ease;
+}
+
+#projectsTitle:hover {
+  letter-spacing: 6px;
+  color: #ffffff;
+  transform: scale(1.02);
+}
+
+.projects {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectItem {
+  height: 160px;          /* slightly taller for comfort */
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.45s ease;
+}
+
+.projectItem:hover {
+  background: rgba(20,20,20,0.4);
+  transform: translateX(12px);
+}
+
+.projectBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  transition: opacity 0.5s ease, transform 0.6s ease;
+  transform: scale(1.05);
+}
+
+.projectItem:hover .projectBg {
+  opacity: 0.70;
+  transform: scale(1.12);
+}
+
+.projectContent {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+  transition: transform 0.4s ease;
+}
+
+.projectItem:hover .projectContent {
+  transform: translateX(-8px);
+}
+
+.projectIndex,
+.projectTitle,
+.projectArrow {
+  font-size: 20px;
+  transition: all 0.35s ease;
+}
+
+.projectTitle {
+  font-weight: 400;
+}
+
+.projectItem:hover .projectTitle {
+  color: #ffffff;
+}
+
+.projectArrow {
+  opacity: 0.6;
+  transform: translateX(0);
+}
+
+.projectItem:hover .projectArrow {
+  opacity: 1;
+  transform: translateX(12px);
+  color: #ffffff;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: #000;
+}
+
+#contact h2 {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+#contact-form div {
+  margin-bottom: 20px;
+}
+
+#contact-form label {
+  display: block;
+  font-size: 14px;
+  color: #bbbbbb;
+  margin-bottom: 8px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 12px;
+  font-size: 14px;
+  font-family: sans-serif;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+  border-color: #666;
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+  color: #555;
+}
+
+#contact-form button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 12px 28px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#contact-form button:hover:not(:disabled) {
+  background: #ddd;
+  transform: translateY(-1px);
+}
+
+#contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#form-status {
+  margin-top: 14px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pritam</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero"></div>
+
+<section id="about">
+  <div class="aboutContent">
+    <div class="aboutLabel">( About me )</div>
+    <p class="aboutText">
+      hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello hi hello
+    </p>
+  </div>
+</section>
+
+<section id="projects">
+  <div id="projectsTitle">MY WORKS</div>
+  <div class="projects">
+    <a href="#" class="projectItem">
+      <div class="projectBg" style="background-image:url('proj1.jpg');"></div>
+      <div class="projectContent">
+        <span class="projectIndex">00–01</span>
+        <span class="projectTitle">oop password generator</span>
+        <span class="projectArrow">→</span>
+      </div>
+    </a>
+    <a href="#" class="projectItem">
+      <div class="projectBg" style="background-image:url('proj2.jpg');"></div>
+      <div class="projectContent">
+        <span class="projectIndex">00–02</span>
+        <span class="projectTitle">ldn Underground</span>
+        <span class="projectArrow">→</span>
+      </div>
+    </a>
+    <a href="#" class="projectItem">
+      <div class="projectBg" style="background-image:url('proj3.jpg');"></div>
+      <div class="projectContent">
+        <span class="projectIndex">00–03</span>
+        <span class="projectTitle">filt - sort - aggregate</span>
+        <span class="projectArrow">→</span>
+      </div>
+    </a>
+    <a href="#" class="projectItem">
+      <div class="projectBg" style="background-image:url('proj4.jpg');"></div>
+      <div class="projectContent">
+        <span class="projectIndex">00–04</span>
+        <span class="projectTitle">blogs</span>
+        <span class="projectArrow">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Get In Touch</h2>
+  <form id="contact-form">
+    <div>
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required placeholder="Jane Smith" />
+    </div>
+    <div>
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" required placeholder="jane@example.com" />
+    </div>
+    <div>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required placeholder="Say hello..." rows="5"></textarea>
+    </div>
+    <button type="submit" id="submit-btn">Send Message</button>
+    <p id="form-status"></p>
+  </form>
+</section>
+
+<script>
+// Your existing Supabase form code remains unchanged
+const SUPABASE_URL = "https://iqgsrduonbhnynriminx.supabase.co";
+const SUPABASE_ANON = "sb_publishable_uyqJwxJCbrRwrU1jE0I7-w_jrkvDtZf";
+
+document.getElementById("contact-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const btn = document.getElementById("submit-btn");
+  const status = document.getElementById("form-status");
+
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  status.textContent = "";
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/contact_messages`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON,
+          "Authorization": `Bearer ${SUPABASE_ANON}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ name, email, message })
+      }
+    );
+
+    if (response.ok) {
+      status.textContent = "✓ Message sent! I will be in touch soon.";
+      status.style.color = "#1A7A4A";
+      event.target.reset();
+    } else {
+      const err = await response.json();
+      console.error("Supabase error:", err);
+      status.textContent = "Something went wrong. Please try again.";
+      status.style.color = "#DC2626";
+    }
+  } catch (networkError) {
+    console.error("Network error:", networkError);
+    status.textContent = "Could not connect. Check your internet connection.";
+    status.style.color = "#DC2626";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Send Message";
+  }
+});
+</script>
+</body>
+</html>
